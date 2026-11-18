@@ -18,8 +18,6 @@
   </a>
 </p>
 
-*(🇩🇪 [Deutsche Beschreibung & Direkt-Download weiter unten](#-deutsche-beschreibung))*
-
 ---
 
 ### 📥 Direct Download
@@ -89,45 +87,6 @@ node ~/.gemini/config/skills/rename-terminal/scripts/set-title.cjs --clear "<con
 ```bash
 node install.cjs --uninstall
 ```
-
----
-
-## 🇩🇪 Deutsche Beschreibung
-
-**`agy-auto-title`** erweitert die Google Antigravity CLI (`agy`) um dynamische Terminal-Fenster- und Tab-Titel mit Status-Emojis, automatischer Themenerkennung und dem Skill **`rename-terminal`**.
-
----
-
-<div align="center">
-
-### 📥 Direkt-Download
-
-Keine externen Pakete nötig — reines Node.js inkl. `title.cjs`, `rename-terminal`-Skill und plattformübergreifendem `install.cjs`.
-
-<p>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest/download/agy-auto-title.zip">
-    <img src="https://img.shields.io/badge/Herunterladen-agy--auto--title.zip-0284c7?style=for-the-badge&labelColor=1f2937&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMCA2aC04bC0yLTJINGMtMS4xIDAtMiAuOS0yIDJ2MTJjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0tMiA2aC0ydjJoMnYyaC0ydjJoLTJ2LTJoMnYtMmgtMnYtMmgydi0yaC0yVjhoMnYyaDJ2MnoiLz48L3N2Zz4%3D" alt="agy-auto-title.zip herunterladen" height="34">
-  </a>
-</p>
-
-<sub>Keine Abhängigkeiten • Windows Terminal, macOS & Linux • <a href="https://github.com/Kinimod9/agy-auto-title/releases">Alle Releases</a></sub>
-
-</div>
-
----
-
-### ✨ Funktionen
-1. **Live-Status-Emojis im Tab:** Zeigt sofort, ob der Agent denkt (`🤔`), arbeitet (`🏃`), ein Tool ausführt (`🔧`), auf deine Bestätigung wartet (`⏳ Bestätigen: ...`) oder bereit ist (`😴`).
-2. **4-stufige Titel-Erkennung:** `custom_titles.json` (gesetzt durch den `rename-terminal`-Skill) → `conversation_title` (`/rename`) → erster Prompt aus `transcript_path` → `Workspace (Status)`.
-3. **Automatischer Thema-Titel (`--with-rule`):** Über die globale Regel in `~/.gemini/GEMINI.md` setzt der Agent schon bei der ersten Antwort stillschweigend einen kurzen Thema-Titel (2–5 Wörter) und aktualisiert ihn bei Themenwechseln.
-
-### Installation (Deutsch)
-```powershell
-git clone https://github.com/Kinimod9/agy-auto-title.git
-cd agy-auto-title
-node install.cjs --lang de --with-rule
-```
-Danach `agy` neu starten (oder in einer laufenden Session `/title on` eingeben).
 
 ---
 
