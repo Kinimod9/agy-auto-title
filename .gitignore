@@ -1,0 +1,10 @@
+# Local runtime state & backups
+custom_titles.json
+title-config.json
+*.bak
+*.log
+
+# IDE folders
+.vs/
+.vscode/
+.idea/
