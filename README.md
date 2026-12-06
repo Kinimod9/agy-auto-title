@@ -1,35 +1,24 @@
 <div align="center">
 
-# 🏷️ agy-auto-title
+<img src="./assets/banner.svg" alt="agy-auto-title — Dynamic terminal titles for Google Antigravity CLI" width="100%">
 
 <p>
-  Dynamic terminal window &amp; tab titles for Google Antigravity CLI (<code>agy</code>) with live state emojis,<br>
-  automatic topic detection, and the <code>rename-terminal</code> skill — pure Node.js, zero dependencies.
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest"><img src="https://img.shields.io/github/v/release/Kinimod9/agy-auto-title?style=flat&label=Release&labelColor=161b22&color=58a6ff" alt="Latest Release"></a>
+  <img src="https://img.shields.io/badge/Node.js-18%2B-30363d?style=flat&labelColor=161b22" alt="Node.js 18+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-30363d?style=flat&labelColor=161b22" alt="License: MIT"></a>
 </p>
 
 <p>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest"><img src="https://img.shields.io/github/v/release/Kinimod9/agy-auto-title?style=flat-square&logo=github&label=Release&labelColor=1f2328&color=2f81f7" alt="Latest Release"></a>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases"><img src="https://img.shields.io/github/downloads/Kinimod9/agy-auto-title/total?style=flat-square&logo=github&label=Downloads&labelColor=1f2328&color=2da44e" alt="Total Downloads"></a>
-  <img src="https://img.shields.io/badge/Node.js-18%2B-3fb950?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=1f2328" alt="Node.js 18+">
-  <img src="https://img.shields.io/badge/Platform-Windows_%7C_macOS_%7C_Linux-57606a?style=flat-square&labelColor=1f2328" alt="Cross-Platform">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9e6a03?style=flat-square&labelColor=1f2328" alt="License: MIT"></a>
-</p>
-
-<p>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest/download/agy-auto-title.zip"><img src="https://img.shields.io/badge/Download-agy--auto--title.zip-2f81f7?style=for-the-badge&labelColor=1f2328&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMCA2aC04bC0yLTJINGMtMS4xIDAtMiAuOS0yIDJ2MTJjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0tMiA2aC0ydjJoMnYyaC0ydjJoLTJ2LTJoMnYtMmgtMnYtMmgydi0yaC0yVjhoMnYyaDJ2MnoiLz48L3N2Zz4%3D" alt="Download agy-auto-title.zip" height="32"></a>
-</p>
-
-<p>
-  <a href="#-quick-start">Quick Start</a> ·
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases">All Releases</a> ·
-  <a href="#-what-it-looks-like">What It Looks Like</a>
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest/download/agy-auto-title.zip"><strong>Download Latest (.zip)</strong></a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases">All Releases</a>
 </p>
 
 </div>
 
-## ✨ What It Looks Like
+Turns every Antigravity CLI terminal window and tab into a live status and topic indicator with zero external dependencies.
 
-Instead of generic terminal titles, `agy-auto-title` turns every terminal tab into a live status & topic indicator:
+## What It Looks Like
 
 | Agent State | Example Terminal Title |
 | :--- | :--- |
@@ -46,9 +35,12 @@ Instead of generic terminal titles, `agy-auto-title` turns every terminal tab in
 3. **Instant Transcript Fallback (`transcript_path`):** Extracts and cleans the first `<USER_REQUEST>` (stripping conversational lead-ins like *"Hey, can you..."*) directly from the session JSONL log so even brand-new sessions show crisp context immediately.
 4. **Workspace + State Fallback:** Displays `emoji workspace (state)` when no prompt exists yet. Redundant workspace suffixes (home directory or names already included in the title) are automatically omitted to save tab width.
 
-## 🚀 Quick Start
+## Quick Start
 
-### 1. Clone & Install (or Update)
+Works on Windows Terminal, macOS, and Linux with pure Node.js (18+, zero npm dependencies).
+
+### 1. Download or Clone, then Install
+Download and extract [agy-auto-title.zip](https://github.com/Kinimod9/agy-auto-title/releases/latest/download/agy-auto-title.zip), or clone the repository:
 ```bash
 git clone https://github.com/Kinimod9/agy-auto-title.git
 cd agy-auto-title
@@ -83,6 +75,6 @@ node ~/.gemini/config/skills/rename-terminal/scripts/set-title.cjs --clear "<con
 node install.cjs --uninstall
 ```
 
-## 📄 License
+## License
 
 Licensed under the [MIT License](LICENSE).
