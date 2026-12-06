@@ -16,8 +16,6 @@
 
 </div>
 
-Turns every Antigravity CLI terminal window and tab into a live status and topic indicator with zero external dependencies.
-
 ## What It Looks Like
 
 | Agent State | Example Terminal Title |
@@ -30,10 +28,13 @@ Turns every Antigravity CLI terminal window and tab into a live status and topic
 | Error | `❌ Printer USB Fix · workspace` |
 
 ### 4-Tier Title Resolution
-1. **Custom / Agent Topic Title (`custom_titles.json`):** Set via the included `rename-terminal` skill (`set-title.cjs`) or automatically by the agent at conversation start, topic concretization, and topic shifts. User-set titles (`--manual`) are locked so automatic updates never overwrite them.
-2. **Built-in Session Title (`conversation_title`):** Set via `/rename` inside `agy`.
-3. **Instant Transcript Fallback (`transcript_path`):** Extracts and cleans the first `<USER_REQUEST>` (stripping conversational lead-ins like *"Hey, can you..."*) directly from the session JSONL log so even brand-new sessions show crisp context immediately.
-4. **Workspace + State Fallback:** Displays `emoji workspace (state)` when no prompt exists yet. Redundant workspace suffixes (home directory or names already included in the title) are automatically omitted to save tab width.
+
+| Tier | Source | Behavior |
+| :---: | :--- | :--- |
+| **1** | **Custom / Agent Topic**<br>`custom_titles.json` | Set automatically via `set-title.cjs` at conversation start, topic concretization, and topic shifts. User-set titles (`--manual`) are locked against auto-updates. |
+| **2** | **Session Title**<br>`conversation_title` | Uses the built-in title set via `/rename` inside `agy`. |
+| **3** | **Transcript Fallback**<br>`transcript_path` | Reads the first `<USER_REQUEST>` from the session log and strips conversational lead-ins (*"Hey, can you..."*) for instant context on new sessions. |
+| **4** | **Workspace + State**<br>Default fallback | Displays `emoji workspace (state)` when no prompt exists yet. Redundant home or duplicate workspace suffixes are omitted to save tab width. |
 
 ## Quick Start
 
@@ -48,11 +49,14 @@ node install.cjs --with-rule
 ```
 *(For German state labels & German auto-title rule, run `node install.cjs --lang de --with-rule`. Re-running `install.cjs --with-rule` updates existing scripts and the auto-title rule block in `~/.gemini/GEMINI.md`.)*
 
-### What `install.cjs` sets up:
-- Copies `title.cjs` and `title-config.json` to `~/.gemini/antigravity-cli/`.
-- Installs the `rename-terminal` skill to `~/.gemini/config/skills/rename-terminal/`.
-- Configures `"title"` in `~/.gemini/antigravity-cli/settings.json` (creating a `settings.json.bak` backup first) and whitelists `set-title.cjs` under `permissions.allow`.
-- With `--with-rule`, adds or updates the auto-title instruction block in `~/.gemini/GEMINI.md` so the agent writes sharp `<Project/Tool> + <Action/Issue>` titles (2–5 words), refines them whenever a broad chat narrows into a specific task or shifts topics, and respects `--manual` locks.
+### What `install.cjs` sets up
+
+| Target | Action |
+| :--- | :--- |
+| `~/.gemini/antigravity-cli/` | Installs `title.cjs` and `title-config.json`. |
+| `~/.gemini/config/skills/rename-terminal/` | Installs the `rename-terminal` skill and `set-title.cjs`. |
+| `~/.gemini/antigravity-cli/settings.json` | Configures the `"title"` command (backs up to `settings.json.bak` first) and whitelists `set-title.cjs` in `permissions.allow`. |
+| `~/.gemini/GEMINI.md` *(with `--with-rule`)* | Adds or updates the auto-title rule so the agent writes concise 2–5 word `<Project/Tool> + <Action/Issue>` titles, refines them on topic concretization or shifts, and respects `--manual` locks. |
 
 ### 2. Activate in `agy`
 Restart `agy` (or run `/title on` in an already-open session).
