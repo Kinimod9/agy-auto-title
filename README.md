@@ -50,28 +50,28 @@ Instead of generic terminal titles, `agy-auto-title` turns every terminal tab in
 | Error | `❌ Printer USB Fix · workspace` |
 
 ### 4-Tier Title Resolution
-1. **Custom / Agent Topic Title (`custom_titles.json`):** Set via the included `rename-terminal` skill (`set-title.cjs`) or automatically by the agent at conversation start / topic shifts.
+1. **Custom / Agent Topic Title (`custom_titles.json`):** Set via the included `rename-terminal` skill (`set-title.cjs`) or automatically by the agent at conversation start, topic concretization, and topic shifts. User-set titles (`--manual`) are locked so automatic updates never overwrite them.
 2. **Built-in Session Title (`conversation_title`):** Set via `/rename` inside `agy`.
-3. **Instant Transcript Fallback (`transcript_path`):** Extracts the first `<USER_REQUEST>` directly from the session JSONL log so even brand-new sessions show context immediately.
-4. **Workspace + State Fallback:** Displays `emoji workspace (state)` when no prompt exists yet.
+3. **Instant Transcript Fallback (`transcript_path`):** Extracts and cleans the first `<USER_REQUEST>` (stripping conversational lead-ins like *"Hey, can you..."*) directly from the session JSONL log so even brand-new sessions show crisp context immediately.
+4. **Workspace + State Fallback:** Displays `emoji workspace (state)` when no prompt exists yet. Redundant workspace suffixes (home directory or names already included in the title) are automatically omitted to save tab width.
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Clone & Install
+### 1. Clone & Install (or Update)
 ```bash
 git clone https://github.com/Kinimod9/agy-auto-title.git
 cd agy-auto-title
 node install.cjs --with-rule
 ```
-*(For German state labels & German auto-title rule, run `node install.cjs --lang de --with-rule`.)*
+*(For German state labels & German auto-title rule, run `node install.cjs --lang de --with-rule`. Re-running `install.cjs --with-rule` updates existing scripts and the auto-title rule block in `~/.gemini/GEMINI.md`.)*
 
 ### What `install.cjs` sets up:
 - Copies `title.cjs` and `title-config.json` to `~/.gemini/antigravity-cli/`.
 - Installs the `rename-terminal` skill to `~/.gemini/config/skills/rename-terminal/`.
 - Configures `"title"` in `~/.gemini/antigravity-cli/settings.json` (creating a `settings.json.bak` backup first) and whitelists `set-title.cjs` under `permissions.allow`.
-- With `--with-rule`, appends the auto-title instruction block to `~/.gemini/GEMINI.md` so the agent sets a concise 2–5 word title automatically on the first reply and updates it whenever you switch topics.
+- With `--with-rule`, adds or updates the auto-title instruction block in `~/.gemini/GEMINI.md` so the agent writes sharp `<Project/Tool> + <Action/Issue>` titles (2–5 words), refines them whenever a broad chat narrows into a specific task or shifts topics, and respects `--manual` locks.
 
 ### 2. Activate in `agy`
 Restart `agy` (or run `/title on` in an already-open session).
@@ -79,7 +79,13 @@ Restart `agy` (or run `/title on` in an already-open session).
 ### 3. Manual Rename / Reset Commands
 Ask the agent directly (e.g. *"Rename this terminal to API Refactor"*), or run manually:
 ```bash
-node ~/.gemini/config/skills/rename-terminal/scripts/set-title.cjs "<conversation_id>" "My Topic"
+# Lock a custom title (protected from automatic updates)
+node ~/.gemini/config/skills/rename-terminal/scripts/set-title.cjs --manual "<conversation_id>" "My Fixed Title"
+
+# Set an automatic title (can be refined later)
+node ~/.gemini/config/skills/rename-terminal/scripts/set-title.cjs "<conversation_id>" "API Auth Refactor"
+
+# Clear custom override (revert to automatic title)
 node ~/.gemini/config/skills/rename-terminal/scripts/set-title.cjs --clear "<conversation_id>"
 ```
 

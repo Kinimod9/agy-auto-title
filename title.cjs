@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
 const STATE_INFO_BY_LANG = {
   en: {
@@ -29,6 +30,8 @@ const STATE_INFO_BY_LANG = {
     confirmLabel: 'Bestätigen',
   },
 };
+
+const HOME_BASENAME = path.basename(os.homedir()).toLowerCase();
 
 function cleanOneLine(value) {
   return String(value || '')
@@ -88,13 +91,43 @@ function getCustomTitle(conversationId) {
     const mapPath = path.join(__dirname, 'custom_titles.json');
     if (!fs.existsSync(mapPath)) return '';
     const map = JSON.parse(fs.readFileSync(mapPath, 'utf8'));
-    if (map && typeof map === 'object' && typeof map[id] === 'string') {
-      return cleanOneLine(map[id]);
+    if (map && typeof map === 'object') {
+      const entry = map[id];
+      if (typeof entry === 'string') {
+        return cleanOneLine(entry);
+      }
+      if (entry && typeof entry === 'object' && typeof entry.title === 'string') {
+        return cleanOneLine(entry.title);
+      }
     }
   } catch (_) {
     // Ignore missing or malformed custom_titles.json and fall back to default title.
   }
   return '';
+}
+
+function cleanPromptFallback(rawText) {
+  let text = cleanOneLine(rawText);
+  if (!text) return '';
+
+  // Strip common conversational lead-ins so the initial fallback is cleaner.
+  const leadInPatterns = [
+    /^(?:hey|hi|hello|hallo|moin|servus)\b[\s,!.:-]*/i,
+    /^(?:kannst\s+du|könntest\s+du|k[öo]nnen\s+sie|bitte)\s+(?:mir\s+)?(?:mal\s+)?(?:bitte\s+)?(?:kurz\s+)?/i,
+    /^(?:ich\s+(?:möchte|will|würde\s+gerne?|brauche|hätte\s+gerne?)\s+(?:dass\s+du\s+)?)/i,
+    /^(?:can\s+you|could\s+you|please|i\s+want\s+to|i'd\s+like\s+to)\s+(?:help\s+me\s+(?:to\s+)?)?/i,
+  ];
+  for (const rx of leadInPatterns) {
+    const stripped = text.replace(rx, '').trim();
+    if (stripped.length >= 6) {
+      text = stripped;
+    }
+  }
+
+  if (text.length > 1) {
+    text = text[0].toUpperCase() + text.slice(1);
+  }
+  return text.replace(/[?!.,;:]+$/, '').trim();
 }
 
 function getTranscriptFallbackTitle(transcriptPath) {
@@ -120,7 +153,7 @@ function getTranscriptFallbackTitle(transcriptPath) {
       if (!entry || entry.type !== 'USER_INPUT' || typeof entry.content !== 'string') continue;
       const m = entry.content.match(/<USER_REQUEST>\s*([\s\S]*?)\s*<\/USER_REQUEST>/);
       const rawText = m ? m[1] : entry.content;
-      const cleaned = cleanOneLine(rawText);
+      const cleaned = cleanPromptFallback(rawText);
       if (cleaned) return cleaned;
     }
   } catch (_) {
@@ -131,6 +164,14 @@ function getTranscriptFallbackTitle(transcriptPath) {
     }
   }
   return '';
+}
+
+function shouldShowWorkspace(workspace, convTitle) {
+  if (!workspace || workspace === 'agy') return false;
+  const wsLower = workspace.toLowerCase();
+  if (wsLower === HOME_BASENAME) return false;
+  if (convTitle && convTitle.toLowerCase().includes(wsLower)) return false;
+  return true;
 }
 
 function formatTitle(data, lang) {
@@ -149,7 +190,11 @@ function formatTitle(data, lang) {
 
   if (convTitle) {
     const prefix = needsConfirm ? langTable.confirmPrefix : '';
-    return `${emoji} ${prefix}${truncate(convTitle, 40)} · ${workspace}`;
+    const titlePart = truncate(convTitle, 44);
+    if (shouldShowWorkspace(workspace, titlePart)) {
+      return `${emoji} ${prefix}${titlePart} · ${workspace}`;
+    }
+    return `${emoji} ${prefix}${titlePart}`;
   }
 
   const label = needsConfirm ? langTable.confirmLabel : info.label;

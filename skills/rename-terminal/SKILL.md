@@ -22,8 +22,8 @@ terminal window/tab title for the current `agy` conversation.
   `conversation_id`, falls back to `conversation_title`, and otherwise reads an
   initial prompt preview from `transcript_path` on every agent state transition.
 - Adding the optional auto-title rule to `~/.gemini/GEMINI.md` automatically
-  keeps the title synced to the initial conversation topic and updates it when
-  the chat shifts to a new topic.
+  keeps the title synced to the conversation topic and refines it whenever the
+  topic becomes more specific or shifts, unless locked via `--manual`.
 
 ## Steps
 
@@ -31,7 +31,11 @@ terminal window/tab title for the current `agy` conversation.
    your context.
 2. Run the helper script [set-title.cjs](./scripts/set-title.cjs) using your
    home directory (`~/.gemini/config/skills/rename-terminal/scripts/set-title.cjs`):
-   - Set a custom title:
+   - Set an explicit user-requested title (locks it against auto-updates):
+     ```bash
+     node ~/.gemini/config/skills/rename-terminal/scripts/set-title.cjs --manual "<conversation_id>" "<new_title>"
+     ```
+   - Set or refine an automatic title (respects `--manual` lock):
      ```bash
      node ~/.gemini/config/skills/rename-terminal/scripts/set-title.cjs "<conversation_id>" "<new_title>"
      ```
