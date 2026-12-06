@@ -9,9 +9,8 @@
 </p>
 
 <p>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest/download/agy-auto-title.zip"><strong>Download Latest (.zip)</strong></a> ·
-  <a href="#quick-start">Quick Start</a> ·
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases">All Releases</a>
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest/download/agy-auto-title.zip"><img src="./assets/btn-download.svg" alt="Download v1.1.0 (.zip)" width="210" height="38"></a><br>
+  <sub><a href="#quick-start">Quick Start</a> · <a href="https://github.com/Kinimod9/agy-auto-title/releases">All Releases</a></sub>
 </p>
 
 </div>
