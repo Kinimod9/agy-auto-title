@@ -18,7 +18,6 @@
     </clipPath>
   </defs>
 
-  <!-- Outer card -->
   <g clip-path="url(#cardClip)">
     <rect x="1" y="1" width="878" height="183" fill="url(#cardBg)"/>
     <rect x="1" y="42" width="878" height="142" fill="url(#titleGlow)"/>
@@ -32,19 +31,19 @@
     <circle cx="37" cy="22" r="4.5" fill="#30363d"/>
     <circle cx="52" cy="22" r="4.5" fill="#30363d"/>
 
-    <!-- Active terminal tab -->
-    <path d="M 72 42 L 72 14 Q 72 8 78 8 L 318 8 Q 324 8 324 14 L 324 42 Z" fill="#161b22"/>
-    <path d="M 72 42 L 72 14 Q 72 8 78 8 L 318 8 Q 324 8 324 14 L 324 42" fill="none" stroke="#30363d" stroke-width="1"/>
-    <line x1="79" y1="8.5" x2="317" y2="8.5" stroke="#58a6ff" stroke-width="1.5" stroke-opacity="0.85"/>
+    <!-- Active terminal tab (x=72..312, width=240) -->
+    <path d="M 72 42 L 72 14 Q 72 8 78 8 L 306 8 Q 312 8 312 14 L 312 42 Z" fill="#161b22"/>
+    <path d="M 72 42 L 72 14 Q 72 8 78 8 L 306 8 Q 312 8 312 14 L 312 42" fill="none" stroke="#30363d" stroke-width="1"/>
+    <line x1="79" y1="8.5" x2="305" y2="8.5" stroke="#58a6ff" stroke-width="1.5" stroke-opacity="0.85"/>
     <text x="86" y="29" fill="#f0f6fc" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">🏃 Fixing auth flow · workspace</text>
 
-    <!-- Inactive terminal tab 1 -->
-    <rect x="332" y="10" width="274" height="28" rx="7" fill="#161b22" fill-opacity="0.35"/>
-    <text x="346" y="28.5" fill="#8b949e" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400">⏳ Confirm: Update docs · workspace</text>
+    <!-- Inactive terminal tab 1 (x=320..598, width=278) -->
+    <rect x="320" y="10" width="278" height="28" rx="7" fill="#161b22" fill-opacity="0.35"/>
+    <text x="334" y="28.5" fill="#8b949e" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400">⏳ Confirm: Update docs · workspace</text>
 
-    <!-- Inactive terminal tab 2 -->
-    <rect x="614" y="10" width="234" height="28" rx="7" fill="#161b22" fill-opacity="0.22"/>
-    <text x="628" y="28.5" fill="#6e7681" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400">😴 Printer USB Fix · workspace</text>
+    <!-- Inactive terminal tab 2 (x=606..848, width=242) -->
+    <rect x="606" y="10" width="242" height="28" rx="7" fill="#161b22" fill-opacity="0.22"/>
+    <text x="620" y="28.5" fill="#6e7681" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400">😴 Printer Fix · workspace</text>
 
     <!-- Subtle new-tab plus icon -->
     <g stroke="#484f58" stroke-width="1.5" stroke-linecap="round">
@@ -54,9 +53,8 @@
 
     <!-- Hero title & subtitle -->
     <text x="440" y="110" text-anchor="middle" fill="#f0f6fc" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-0.8">agy-auto-title</text>
-    <text x="440" y="142" text-anchor="middle" fill="#8b949e" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" letter-spacing="0.1">Dynamic terminal titles for Google Antigravity CLI · Zero dependencies</text>
+    <text x="440" y="142" text-anchor="middle" fill="#8b949e" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" letter-spacing="0.1">Dynamic terminal titles for Google Antigravity CLI · Zero dependencies</text>
   </g>
 
-  <!-- Crisp outer 1px border -->
   <rect x="1" y="1" width="878" height="183" rx="14" fill="none" stroke="#30363d" stroke-width="1"/>
 </svg>
