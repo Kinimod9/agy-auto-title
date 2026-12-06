@@ -3,9 +3,7 @@
 <img src="./assets/banner.svg" alt="agy-auto-title — Dynamic terminal titles for Google Antigravity CLI" width="100%">
 
 <p>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest"><img src="https://img.shields.io/github/v/release/Kinimod9/agy-auto-title?style=flat&label=Release&labelColor=161b22&color=58a6ff" alt="Latest Release"></a>
-  <img src="https://img.shields.io/badge/Node.js-18%2B-30363d?style=flat&labelColor=161b22" alt="Node.js 18+">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-30363d?style=flat&labelColor=161b22" alt="License: MIT"></a>
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest"><img src="./assets/badge-release.svg" alt="Release v1.1.0" width="74" height="26"></a>&nbsp;&nbsp;<img src="./assets/badge-node.svg" alt="Node.js 18+" width="106" height="26">&nbsp;&nbsp;<a href="LICENSE"><img src="./assets/badge-license.svg" alt="MIT License" width="107" height="26"></a>
 </p>
 
 <p>
