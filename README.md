@@ -2,39 +2,30 @@
 
 # 🏷️ agy-auto-title
 
-**Dynamic terminal window/tab titles for Google Antigravity CLI (`agy`) with live agent state emojis, automatic topic detection, and the `rename-terminal` skill.**
-
 <p>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Kinimod9/agy-auto-title?style=flat-square&logo=github&label=Release&color=2563eb" alt="Latest Release">
-  </a>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases">
-    <img src="https://img.shields.io/github/downloads/Kinimod9/agy-auto-title/total?style=flat-square&logo=github&label=Downloads&color=16a34a" alt="Total Downloads">
-  </a>
-  <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 18+">
-  <img src="https://img.shields.io/badge/Platform-Windows_%7C_macOS_%7C_Linux-0284c7?style=flat-square" alt="Cross-Platform">
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-eab308?style=flat-square" alt="License: MIT">
-  </a>
+  Dynamic terminal window &amp; tab titles for Google Antigravity CLI (<code>agy</code>) with live state emojis,<br>
+  automatic topic detection, and the <code>rename-terminal</code> skill — pure Node.js, zero dependencies.
 </p>
 
----
-
-### 📥 Direct Download
-
-Zero external npm dependencies — pure Node.js (`title.cjs`, `rename-terminal` skill, and cross-platform `install.cjs`).
-
 <p>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest/download/agy-auto-title.zip">
-    <img src="https://img.shields.io/badge/Download-agy--auto--title.zip-0284c7?style=for-the-badge&labelColor=1f2937&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMCA2aC04bC0yLTJINGMtMS4xIDAtMiAuOS0yIDJ2MTJjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0tMiA2aC0ydjJoMnYyaC0ydjJoLTJ2LTJoMnYtMmgtMnYtMmgydi0yaC0yVjhoMnYyaDJ2MnoiLz48L3N2Zz4%3D" alt="Download agy-auto-title.zip" height="34">
-  </a>
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest"><img src="https://img.shields.io/github/v/release/Kinimod9/agy-auto-title?style=flat-square&logo=github&label=Release&labelColor=1f2328&color=2f81f7" alt="Latest Release"></a>
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases"><img src="https://img.shields.io/github/downloads/Kinimod9/agy-auto-title/total?style=flat-square&logo=github&label=Downloads&labelColor=1f2328&color=2da44e" alt="Total Downloads"></a>
+  <img src="https://img.shields.io/badge/Node.js-18%2B-3fb950?style=flat-square&logo=nodedotjs&logoColor=white&labelColor=1f2328" alt="Node.js 18+">
+  <img src="https://img.shields.io/badge/Platform-Windows_%7C_macOS_%7C_Linux-57606a?style=flat-square&labelColor=1f2328" alt="Cross-Platform">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-9e6a03?style=flat-square&labelColor=1f2328" alt="License: MIT"></a>
 </p>
 
-<sub>Zero dependencies • Works on Windows Terminal, macOS, and Linux • <a href="https://github.com/Kinimod9/agy-auto-title/releases">All Releases</a></sub>
+<p>
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest/download/agy-auto-title.zip"><img src="https://img.shields.io/badge/Download-agy--auto--title.zip-2f81f7?style=for-the-badge&labelColor=1f2328&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMCA2aC04bC0yLTJINGMtMS4xIDAtMiAuOS0yIDJ2MTJjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0tMiA2aC0ydjJoMnYyaC0ydjJoLTJ2LTJoMnYtMmgtMnYtMmgydi0yaC0yVjhoMnYyaDJ2MnoiLz48L3N2Zz4%3D" alt="Download agy-auto-title.zip" height="32"></a>
+</p>
+
+<p>
+  <a href="#-quick-start">Quick Start</a> ·
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases">All Releases</a> ·
+  <a href="#-what-it-looks-like">What It Looks Like</a>
+</p>
 
 </div>
-
----
 
 ## ✨ What It Looks Like
 
@@ -54,8 +45,6 @@ Instead of generic terminal titles, `agy-auto-title` turns every terminal tab in
 2. **Built-in Session Title (`conversation_title`):** Set via `/rename` inside `agy`.
 3. **Instant Transcript Fallback (`transcript_path`):** Extracts and cleans the first `<USER_REQUEST>` (stripping conversational lead-ins like *"Hey, can you..."*) directly from the session JSONL log so even brand-new sessions show crisp context immediately.
 4. **Workspace + State Fallback:** Displays `emoji workspace (state)` when no prompt exists yet. Redundant workspace suffixes (home directory or names already included in the title) are automatically omitted to save tab width.
-
----
 
 ## 🚀 Quick Start
 
@@ -93,8 +82,6 @@ node ~/.gemini/config/skills/rename-terminal/scripts/set-title.cjs --clear "<con
 ```bash
 node install.cjs --uninstall
 ```
-
----
 
 ## 📄 License
 
