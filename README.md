@@ -3,11 +3,11 @@
 <img src="./assets/banner.svg" alt="agy-auto-title — Dynamic terminal titles for Google Antigravity CLI" width="100%">
 
 <p>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest"><img src="./assets/badge-release.svg" alt="Release v1.1.0" width="74" height="26"></a>&nbsp;&nbsp;<img src="./assets/badge-node.svg" alt="Node.js 18+" width="106" height="26">&nbsp;&nbsp;<a href="LICENSE"><img src="./assets/badge-license.svg" alt="MIT License" width="107" height="26"></a>
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest"><img src="https://img.shields.io/github/v/release/Kinimod9/agy-auto-title?style=flat-square&label=release&labelColor=161b22&color=1f6feb" alt="Latest release" height="26"></a>&nbsp;&nbsp;<img src="./assets/badge-node.svg" alt="Node.js 18+" width="106" height="26">&nbsp;&nbsp;<a href="LICENSE"><img src="./assets/badge-license.svg" alt="MIT License" width="107" height="26"></a>
 </p>
 
 <p>
-  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest/download/agy-auto-title.zip"><img src="./assets/btn-download.svg" alt="Download v1.1.0 (.zip)" width="210" height="38"></a><br>
+  <a href="https://github.com/Kinimod9/agy-auto-title/releases/latest/download/agy-auto-title.zip"><img src="./assets/btn-download.svg" alt="Download latest (.zip)" width="210" height="38"></a><br>
   <sub><a href="#quick-start">Quick Start</a> · <a href="https://github.com/Kinimod9/agy-auto-title/releases">All Releases</a></sub>
 </p>
 
